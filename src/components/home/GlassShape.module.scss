@@ -1,0 +1,39 @@
+@use "tokens" as *;
+
+.svg {
+  width: 100%;
+  height: auto;
+}
+
+.glass {
+  fill: $tint;
+  stroke: $edge;
+  stroke-width: 2;
+}
+
+.frame {
+  fill: none;
+  stroke: $ink;
+  stroke-width: 5;
+}
+
+.building {
+  fill: none;
+  stroke: $line;
+  stroke-width: 2;
+}
+
+.stone {
+  fill: $line;
+}
+
+.shine {
+  fill: none;
+  stroke: $edge;
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.fitting {
+  fill: $ink;
+}

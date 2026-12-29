@@ -1,0 +1,36 @@
+@use "tokens" as *;
+
+.root {
+  @include desktop {
+    display: none;
+  }
+}
+
+.toggle {
+  min-width: 3.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  font-size: $text-sm;
+  font-weight: 600;
+  text-align: right;
+  background: none;
+}
+
+.panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100svh - #{$header-height});
+  padding: 0.5rem $gutter 1.5rem;
+  overflow-y: auto;
+  background: $black;
+  border-bottom: 1px solid $brass;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-size: $text-h3;
+    text-decoration: none;
+  }
+}

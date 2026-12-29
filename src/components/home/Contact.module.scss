@@ -1,0 +1,80 @@
+@use "tokens" as *;
+
+.section {
+  color: $on-black;
+  background: $black;
+
+  :focus-visible {
+    outline-color: $brass;
+  }
+}
+
+.inner {
+  @include container;
+  display: grid;
+  gap: 3rem;
+  padding-block: $section;
+
+  @include desktop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: end;
+  }
+
+  h2 {
+    @include h2;
+  }
+}
+
+.lead {
+  max-width: 28em;
+  margin-top: 1rem;
+  font-size: $text-lg;
+  color: $on-black-muted;
+}
+
+.phone,
+.mail {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  text-decoration-color: $brass;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    color: $brass-light;
+  }
+}
+
+.phone {
+  margin-top: 2rem;
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.mail {
+  margin-top: 0.75rem;
+  font-size: $text-h3;
+}
+
+.aside {
+  h3 {
+    font-size: $text-h3;
+    font-weight: 600;
+  }
+
+  ul {
+    margin-top: 1rem;
+  }
+
+  li {
+    padding-block: 0.875rem;
+    color: $on-black-muted;
+    border-top: 1px solid $line-black;
+  }
+}

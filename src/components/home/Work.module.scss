@@ -1,0 +1,79 @@
+@use "tokens" as *;
+
+.section {
+  background: $paper-deep;
+}
+
+.inner {
+  @include container;
+  padding-block: $section;
+}
+
+.intro {
+  h2 {
+    @include h2;
+  }
+
+  p {
+    margin-top: 1rem;
+    font-size: $text-lg;
+    color: $muted;
+  }
+}
+
+$gap: clamp(1rem, 1.8vw, 1.5rem);
+
+.gridWrap {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem $gap;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 3.5rem;
+  }
+
+  h3 {
+    margin-top: 0.875rem;
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 34em;
+    margin-top: 0.25rem;
+    font-size: $text-sm;
+    line-height: 1.5;
+    color: $muted;
+  }
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.wide {
+  grid-column: span 2;
+
+  .image {
+    aspect-ratio: 3 / 2;
+
+    // Samma höjd som de stående bilderna i raden.
+    @include desktop {
+      height: calc((100cqw - 3 * #{$gap}) / 4 * 4 / 3);
+      aspect-ratio: auto;
+    }
+  }
+}

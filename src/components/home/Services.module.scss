@@ -1,0 +1,68 @@
+@use "tokens" as *;
+
+.section {
+  @include container;
+  padding-block: $section;
+
+  h2 {
+    @include h2;
+    max-width: 14em;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem 0;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1.25rem;
+    align-items: end;
+
+    @include tablet {
+      display: block;
+    }
+  }
+
+  h3 {
+    font-size: $text-h3;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: $muted;
+  }
+}
+
+// Golvlinjen är underkanten på varje ruta. Utan mellanrum blir den ett golv.
+.shape {
+  border-bottom: 2px solid $ink;
+
+  @include tablet {
+    padding-right: 3.5rem;
+
+    svg {
+      max-width: 16rem;
+    }
+  }
+}
+
+.text {
+  @include tablet {
+    padding: 1.5rem 2.5rem 0 0;
+  }
+}

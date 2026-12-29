@@ -1,0 +1,112 @@
+@use "tokens" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: $on-black;
+  background: $black;
+
+  :focus-visible {
+    outline-color: $brass;
+  }
+}
+
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  color: $black;
+  background: $brass;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: $header-height;
+
+  @include desktop {
+    gap: 2rem;
+  }
+}
+
+.logo {
+  flex: none;
+  margin-right: auto;
+
+  img {
+    width: 7rem;
+
+    @include tablet {
+      width: 8.25rem;
+    }
+  }
+}
+
+.nav {
+  display: none;
+
+  @include desktop {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: $text-sm;
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+    text-decoration-thickness: 2px;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: $brass;
+    }
+  }
+}
+
+.phone {
+  display: none;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: $text-sm;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include tablet {
+    display: flex;
+  }
+
+  &:hover {
+    color: $brass;
+  }
+}
+
+.cta {
+  @include button-primary;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: $text-sm;
+  white-space: nowrap;
+
+  // På de smalaste telefonerna räcker knappen i hero.
+  @media (max-width: 359px) {
+    display: none;
+  }
+}

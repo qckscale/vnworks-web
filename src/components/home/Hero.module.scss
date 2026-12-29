@@ -1,0 +1,159 @@
+@use "tokens" as *;
+
+.hero {
+  color: $on-black;
+  background: $black;
+
+  :focus-visible {
+    outline-color: $brass;
+  }
+
+  @include desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+    min-height: min(calc(100svh - #{$header-height}), 60rem);
+  }
+}
+
+.text {
+  padding: clamp(2rem, 6vw, 4rem) $gutter clamp(2.5rem, 6vw, 4rem);
+
+  @include desktop {
+    align-self: center;
+    padding-left: max(#{$gutter}, calc((100vw - #{$container}) / 2));
+    padding-right: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  h1 {
+    max-width: 17em;
+    font-size: $text-h1;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 32em;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: $text-lg;
+    line-height: 1.45;
+    color: $on-black-muted;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.primary {
+  @include button-primary;
+}
+
+.secondary {
+  @include button-outline;
+}
+
+.figure {
+  position: relative;
+
+  // Ligger på den mörkade stenhällen, som texten handlar om.
+  figcaption {
+    position: absolute;
+    bottom: 1.25rem;
+    left: $gutter;
+    max-width: 8.5em;
+    font-size: $text-sm;
+    line-height: 1.35;
+
+    @include desktop {
+      left: 1.5rem;
+    }
+  }
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1000 / 1280;
+
+  @include tablet {
+    aspect-ratio: 1000 / 900;
+  }
+
+  @include desktop {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Sidans enda oombedda rörelse, i samma ordning som jobbet:
+// måttet ritas, glaset kommer på plats, rummet syns runt om.
+.room {
+  fill: $black;
+  opacity: 0.66;
+}
+
+.cover {
+  fill: $black;
+  opacity: 0;
+}
+
+.outline {
+  fill: none;
+  stroke: $brass;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room {
+    animation: reveal-room 0.7s ease-out 0.6s backwards;
+  }
+
+  .cover {
+    animation: lift 0.6s ease-out 0.25s backwards;
+  }
+
+  .outline {
+    stroke-dasharray: 1;
+    animation: draw 0.9s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-room {
+  from {
+    opacity: 1;
+  }
+}
