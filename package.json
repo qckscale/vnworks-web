@@ -10,10 +10,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/locale-sv-se": "^1.2.41",
+    "@sanity/vision": "^7.1.0",
     "next": "^16.5.3",
+    "next-sanity": "^13.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sass": "^1.97.0"
+    "sanity": "^7.1.0",
+    "sass": "^1.97.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
