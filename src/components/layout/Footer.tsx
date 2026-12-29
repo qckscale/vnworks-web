@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { company } from "@/content/company";
 import { siteName, type SiteSettings } from "@/content/settings";
 import { navigation } from "./navigation";
 import styles from "./Footer.module.scss";
@@ -23,13 +24,18 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/integritetspolicy">Integritetspolicy</Link>
+            </li>
           </ul>
         </nav>
         <address className={styles.address}>
           <a href={settings.phone.href}>{settings.phone.display}</a>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
           {settings.area && <span>{settings.area}</span>}
-          {settings.orgNumber && <span>Org.nr {settings.orgNumber}</span>}
+          <span>
+            {company.legalName}, org.nr {company.orgNumber}
+          </span>
         </address>
       </div>
     </footer>

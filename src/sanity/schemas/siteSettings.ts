@@ -20,12 +20,6 @@ export const siteSettings = defineType({
       validation: (rule) => rule.required().email(),
     }),
     defineField({
-      name: "orgNumber",
-      title: "Organisationsnummer",
-      description: "Visas i sidfoten när det är ifyllt.",
-      type: "string",
-    }),
-    defineField({
       name: "area",
       title: "Arbetsområde",
       description: "Visas i sidfoten.",

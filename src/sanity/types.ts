@@ -37,7 +37,6 @@ export type Arbete = Omit<ArbeteCard, "cover" | "featured" | "updatedAt"> & {
 export type SiteSettings = {
   phone: string;
   email: string;
-  orgNumber: string | null;
   area: string | null;
   faq: { _key: string; question: string; answer: string }[] | null;
   seo: Seo | null;

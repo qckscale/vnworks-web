@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import type { HomeContent } from "@/content/home";
 import type { SiteSettings } from "@/content/settings";
@@ -190,7 +191,14 @@ export function ContactForm({ content, settings, mailto }: Props) {
           <button type="submit" aria-disabled={pending}>
             {pending ? "Skickar …" : "Begär offert"}
           </button>
-          <p className={styles.hint}>{content.privacy}</p>
+          <p className={styles.hint}>
+            {content.privacy} Läs mer i vår{" "}
+            {/* Ny flik, så att det som är ifyllt i formuläret finns kvar. */}
+            <Link href="/integritetspolicy" target="_blank">
+              integritetspolicy
+            </Link>
+            .
+          </p>
         </div>
       </form>
     </div>

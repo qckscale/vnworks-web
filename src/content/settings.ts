@@ -11,7 +11,6 @@ export type SiteSettings = {
   phone: Phone;
   email: string;
   area?: string;
-  orgNumber?: string;
   faq: FaqItem[];
   seo: { title: string; description?: string };
 };
@@ -25,7 +24,6 @@ export async function getSettings(): Promise<SiteSettings> {
     phone: { display: settings.phone, href: toTel(settings.phone) },
     email: settings.email,
     area: settings.area ?? undefined,
-    orgNumber: settings.orgNumber ?? undefined,
     faq: settings.faq ?? [],
     seo: {
       title: settings.seo?.title || siteName,

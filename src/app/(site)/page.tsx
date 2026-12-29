@@ -8,6 +8,7 @@ import { Process } from "@/components/home/Process";
 import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { getFeaturedArbeten } from "@/content/arbeten";
+import { company } from "@/content/company";
 import { home } from "@/content/home";
 import { getSettings, siteName } from "@/content/settings";
 import { siteUrl } from "@/lib/site";
@@ -31,6 +32,7 @@ export default async function HomePage() {
           "@type": "HomeAndConstructionBusiness",
           "@id": `${siteUrl}/#foretag`,
           name: siteName,
+          legalName: company.legalName,
           url: siteUrl,
           logo: `${siteUrl}/apple-icon.png`,
           image: `${siteUrl}${home.hero.image.src}`,

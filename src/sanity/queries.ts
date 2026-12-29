@@ -32,7 +32,7 @@ const arbeteQuery = defineQuery(`*[${published} && slug.current == $slug][0]{
 }`);
 
 const settingsQuery = defineQuery(
-  `*[_id == "siteSettings"][0]{phone, email, orgNumber, area, faq[]{_key, question, answer}, seo}`,
+  `*[_id == "siteSettings"][0]{phone, email, area, faq[]{_key, question, answer}, seo}`,
 );
 
 export const getArbeten = () => client.fetch<ArbeteCard[]>(arbetenQuery, {}, options);
