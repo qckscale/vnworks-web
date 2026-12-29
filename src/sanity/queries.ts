@@ -17,6 +17,7 @@ const published = /* groq */ `_type == "arbete" && defined(slug.current) && coun
 
 const card = /* groq */ `
   _id, title, "slug": slug.current, category, area, excerpt, featured,
+  "updatedAt": _updatedAt,
   "cover": images[defined(asset)][0]{${image}}
 `;
 

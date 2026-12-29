@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Familjen_Grotesk } from "next/font/google";
+import { isIndexable, siteUrl } from "@/lib/site";
 
 const familjen = Familjen_Grotesk({
   subsets: ["latin"],
@@ -8,9 +9,8 @@ const familjen = Familjen_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://vnworks.se"),
-  // Tas bort vid lansering (fas 4 i docs/PLAN.md).
-  robots: { index: false, follow: false },
+  metadataBase: new URL(siteUrl),
+  robots: { index: isIndexable, follow: isIndexable },
 };
 
 // Delas av webbplatsen och /studio. Sidans stilar, header och footer ligger i (site)/layout.tsx.

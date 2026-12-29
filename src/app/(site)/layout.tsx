@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { getSettings } from "@/content/settings";
+import { getSettings, siteName } from "@/content/settings";
 import "./globals.scss";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return (await getSettings()).seo;
-}
+export const metadata: Metadata = { title: siteName };
 
 export const viewport: Viewport = { themeColor: "#000000" };
 

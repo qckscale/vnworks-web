@@ -22,10 +22,11 @@ export type ArbeteCard = {
   area: string | null;
   excerpt: string;
   featured: boolean | null;
+  updatedAt: string;
   cover: ArbeteImage;
 };
 
-export type Arbete = Omit<ArbeteCard, "cover" | "featured"> & {
+export type Arbete = Omit<ArbeteCard, "cover" | "featured" | "updatedAt"> & {
   images: ArbeteImage[];
   body: PortableTextBlock[] | null;
   publishedAt: string | null;

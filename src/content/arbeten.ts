@@ -32,9 +32,10 @@ export type ArbeteSummary = {
   cover: ArbeteImage;
   /** Visas på startsidan. */
   featured: boolean;
+  updatedAt: string;
 };
 
-export type Arbete = Omit<ArbeteSummary, "cover" | "featured"> & {
+export type Arbete = Omit<ArbeteSummary, "cover" | "featured" | "updatedAt"> & {
   /** Första bilden är omslag. */
   images: ArbeteImage[];
   body: PortableTextBlock[];
@@ -134,6 +135,7 @@ export async function getArbeten(): Promise<ArbeteSummary[]> {
     excerpt: card.excerpt,
     cover: toImage(card.cover),
     featured: card.featured ?? false,
+    updatedAt: card.updatedAt,
   }));
 }
 

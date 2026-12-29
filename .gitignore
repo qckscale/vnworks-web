@@ -22,3 +22,8 @@ pictures/original/
 
 # Engångsimport till Sanity
 sanity-import/
+
+# Interna dokument. Repot är publikt, så de finns bara lokalt.
+docs/
+CLAUDE.md
+lokalt/

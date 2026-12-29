@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { Business } from "@/components/home/Business";
 import { Contact } from "@/components/home/Contact";
 import { Faq } from "@/components/home/Faq";
@@ -7,13 +9,37 @@ import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { getFeaturedArbeten } from "@/content/arbeten";
 import { home } from "@/content/home";
-import { getSettings } from "@/content/settings";
+import { getSettings, siteName } from "@/content/settings";
+import { siteUrl } from "@/lib/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getSettings();
+  return {
+    ...seo,
+    alternates: { canonical: "/" },
+    openGraph: { type: "website", locale: "sv_SE", siteName, url: "/", ...seo },
+  };
+}
 
 export default async function HomePage() {
   const [settings, arbeten] = await Promise.all([getSettings(), getFeaturedArbeten()]);
 
   return (
     <main id="innehall">
+      <JsonLd
+        data={{
+          "@type": "HomeAndConstructionBusiness",
+          "@id": `${siteUrl}/#foretag`,
+          name: siteName,
+          url: siteUrl,
+          logo: `${siteUrl}/apple-icon.png`,
+          image: `${siteUrl}${home.hero.image.src}`,
+          description: settings.seo.description,
+          telephone: settings.phone.href.replace("tel:", ""),
+          email: settings.email,
+          areaServed: settings.area,
+        }}
+      />
       <Hero content={home.hero} phone={settings.phone} />
       <Services content={home.services} />
       {arbeten.length > 0 && <Work content={home.work} arbeten={arbeten} />}

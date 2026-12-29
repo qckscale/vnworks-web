@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { ArbeteDetail } from "@/components/arbeten/ArbeteDetail";
-import { getArbete, getArbeten, getSimilar } from "@/content/arbeten";
+import {
+  categoryHref,
+  categoryTitle,
+  getArbete,
+  getArbeten,
+  getSimilar,
+} from "@/content/arbeten";
 import { getSettings, siteName } from "@/content/settings";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,11 +51,30 @@ export default async function ArbetePage({ params }: Props) {
   ]);
   if (!arbete) notFound();
 
+  const crumbs = [
+    { name: "Arbeten", path: "/arbeten" },
+    { name: categoryTitle(arbete.category), path: categoryHref(arbete.category) },
+    { name: arbete.title, path: `/arbeten/${slug}` },
+  ];
+
   return (
-    <ArbeteDetail
-      arbete={arbete}
-      similar={getSimilar(arbeten, slug)}
-      phone={settings.phone}
-    />
+    <>
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map(({ name, path }, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name,
+            item: `${siteUrl}${path}`,
+          })),
+        }}
+      />
+      <ArbeteDetail
+        arbete={arbete}
+        similar={getSimilar(arbeten, slug)}
+        phone={settings.phone}
+      />
+    </>
   );
 }
