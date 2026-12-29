@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { HomeContent, Phone } from "@/content/home";
+import type { HomeContent } from "@/content/home";
+import type { Phone } from "@/content/settings";
 import styles from "./Hero.module.scss";
 
 type Props = { content: HomeContent["hero"]; phone: Phone };

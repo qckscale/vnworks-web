@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArbeteDetail } from "@/components/arbeten/ArbeteDetail";
 import { getArbete, getArbeten, getSimilar } from "@/content/arbeten";
-import { siteSettings } from "@/content/home";
+import { getSettings, siteName } from "@/content/settings";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       locale: "sv_SE",
-      siteName: siteSettings.name,
+      siteName: siteName,
       title: arbete.title,
       description,
       url,
@@ -36,14 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArbetePage({ params }: Props) {
   const { slug } = await params;
-  const [arbete, arbeten] = await Promise.all([getArbete(slug), getArbeten()]);
+  const [arbete, arbeten, settings] = await Promise.all([
+    getArbete(slug),
+    getArbeten(),
+    getSettings(),
+  ]);
   if (!arbete) notFound();
 
   return (
     <ArbeteDetail
       arbete={arbete}
       similar={getSimilar(arbeten, slug)}
-      phone={siteSettings.phone}
+      phone={settings.phone}
     />
   );
 }

@@ -8,8 +8,10 @@ export const siteSettings = defineType({
     defineField({
       name: "phone",
       title: "Telefon",
+      description: "Skriv numret som det ska visas på sidan, t.ex. 070-123 45 67.",
       type: "string",
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.required().regex(/^\+?[\d\s()-]{7,20}$/, { name: "telefonnummer" }),
     }),
     defineField({
       name: "email",
@@ -17,8 +19,18 @@ export const siteSettings = defineType({
       type: "string",
       validation: (rule) => rule.required().email(),
     }),
-    defineField({ name: "orgNumber", title: "Organisationsnummer", type: "string" }),
-    defineField({ name: "area", title: "Arbetsområde", type: "string" }),
+    defineField({
+      name: "orgNumber",
+      title: "Organisationsnummer",
+      description: "Visas i sidfoten när det är ifyllt.",
+      type: "string",
+    }),
+    defineField({
+      name: "area",
+      title: "Arbetsområde",
+      description: "Visas i sidfoten.",
+      type: "string",
+    }),
     defineField({
       name: "faq",
       title: "Vanliga frågor",
@@ -45,6 +57,7 @@ export const siteSettings = defineType({
           ],
         }),
       ],
+      validation: (rule) => rule.required().min(1),
     }),
     defineField({ name: "seo", title: "SEO för startsidan", type: "seo" }),
   ],

@@ -1,64 +1,6 @@
-// Innehåll för startsidan. `SiteSettings` följer Sanity-modellen i docs/PLAN.md, så att
-// värdena kan bytas mot GROQ-svar utan att komponenterna ändras.
-// Arbetena ligger i arbeten.ts.
-
-export type FaqItem = { question: string; answer: string };
-
-export type Phone = { display: string; href: string };
-
-export type SiteSettings = {
-  name: string;
-  phone: Phone;
-  email: string;
-  area: string;
-  faq: FaqItem[];
-  seo: { title: string; description: string };
-};
+// Fasta texter på startsidan. Arbeten och inställningar kommer från Sanity, se arbeten.ts och settings.ts.
 
 export type ServiceShape = "dusch" | "glasvagg" | "spegel" | "bastu";
-
-export const siteSettings: SiteSettings = {
-  name: "VNWorks",
-  phone: { display: "070-965 94 94", href: "tel:+46709659494" },
-  email: "info@vnworks.se",
-  area: "Stockholm med omnejd",
-  seo: {
-    title: "Glasmästare i Stockholm | Duschväggar & glas efter mått",
-    description:
-      "Måttbeställda duschväggar, glasväggar och speglar i Stockholm. Vi mäter, beställer glaset och monterar. Se våra arbeten och begär offert.",
-  },
-  faq: [
-    {
-      question: "Vad kostar en måttbeställd duschvägg?",
-      answer:
-        "Det beror på glasets storlek och form, vilka beslag du väljer och hur det ska monteras. Skicka en bild och ungefärliga mått, så kan vi räkna på just ditt jobb.",
-    },
-    {
-      question: "Hur lång är leveranstiden?",
-      answer:
-        "Glaset beställs efter dina mått, så det kan inte monteras samma dag som vi mäter. Fråga oss om aktuell leveranstid när du begär offert.",
-    },
-    {
-      question: "Går det att sätta glas mot snedtak och sneda väggar?",
-      answer:
-        "Ja. Vi mäter på plats, och glaset beställs i den form som väggen, taket eller golvet kräver. Duschväggen under Så går det till är ett exempel.",
-    },
-    {
-      question: "Kan jag få ROT-avdrag?",
-      answer:
-        "ROT-avdrag kan gälla arbetskostnaden. Vi hjälper dig att se vad som gäller ditt jobb.",
-    },
-    {
-      question: "Kan jag skicka egna mått?",
-      answer:
-        "Ja, ungefärliga mått räcker för att börja prata om jobbet. Innan glaset beställs mäter vi själva på plats.",
-    },
-    {
-      question: "Var arbetar ni?",
-      answer: "I Stockholm med omnejd. Hör av dig om du är osäker på om vi kommer till dig.",
-    },
-  ],
-};
 
 export const home = {
   hero: {

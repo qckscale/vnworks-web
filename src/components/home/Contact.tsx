@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/contact/ContactForm";
-import type { HomeContent, SiteSettings } from "@/content/home";
+import type { HomeContent } from "@/content/home";
+import type { SiteSettings } from "@/content/settings";
 import styles from "./Contact.module.scss";
 
 type Props = { content: HomeContent["contact"]; settings: SiteSettings };

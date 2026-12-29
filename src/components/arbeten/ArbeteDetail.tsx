@@ -7,7 +7,7 @@ import {
   type Arbete,
   type ArbeteSummary,
 } from "@/content/arbeten";
-import type { Phone } from "@/content/home";
+import type { Phone } from "@/content/settings";
 import { ArbeteGrid } from "./ArbeteGrid";
 import { Gallery } from "./Gallery";
 import styles from "./ArbeteDetail.module.scss";

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { SiteSettings } from "@/content/home";
+import type { SiteSettings } from "@/content/settings";
 import { MobileMenu } from "./MobileMenu";
 import { navigation } from "./navigation";
 import styles from "./Header.module.scss";

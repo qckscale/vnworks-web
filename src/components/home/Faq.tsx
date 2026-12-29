@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/content/home";
+import type { FaqItem } from "@/content/settings";
 import styles from "./Faq.module.scss";
 
 export function Faq({ items }: { items: FaqItem[] }) {

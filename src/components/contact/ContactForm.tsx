@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
-import type { HomeContent, SiteSettings } from "@/content/home";
+import type { HomeContent } from "@/content/home";
+import type { SiteSettings } from "@/content/settings";
 import { requestQuote } from "./actions";
 import { ELAPSED_FIELD, initialState, TRAP_FIELD, type ContactState } from "./state";
 import styles from "./ContactForm.module.scss";
