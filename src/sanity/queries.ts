@@ -12,23 +12,22 @@ const image = /* groq */ `
   "lqip": asset->metadata.lqip
 `;
 
+// Ett arbete utan bild går inte att visa, varken i listan eller på sin egen sida.
+const published = /* groq */ `_type == "arbete" && defined(slug.current) && count(images[defined(asset)]) > 0`;
+
 const card = /* groq */ `
-  _id, title, "slug": slug.current, category, area, excerpt,
-  "cover": images[0]{${image}}
+  _id, title, "slug": slug.current, category, area, excerpt, featured,
+  "cover": images[defined(asset)][0]{${image}}
 `;
 
 const arbetenQuery = defineQuery(
-  `*[_type == "arbete" && defined(slug.current)] | order(publishedAt desc){${card}}`,
+  `*[${published}] | order(publishedAt desc){${card}}`,
 );
 
-const featuredQuery = defineQuery(
-  `*[_type == "arbete" && featured == true && defined(slug.current)] | order(publishedAt desc)[0...6]{${card}}`,
-);
-
-const arbeteQuery = defineQuery(`*[_type == "arbete" && slug.current == $slug][0]{
+const arbeteQuery = defineQuery(`*[${published} && slug.current == $slug][0]{
   _id, title, "slug": slug.current, category, area, excerpt, body, publishedAt,
   "updatedAt": _updatedAt, seo,
-  images[]{${image}}
+  "images": images[defined(asset)]{${image}}
 }`);
 
 const settingsQuery = defineQuery(
@@ -36,8 +35,6 @@ const settingsQuery = defineQuery(
 );
 
 export const getArbeten = () => client.fetch<ArbeteCard[]>(arbetenQuery, {}, options);
-
-export const getFeaturedArbeten = () => client.fetch<ArbeteCard[]>(featuredQuery, {}, options);
 
 export const getArbete = (slug: string) =>
   client.fetch<Arbete | null>(arbeteQuery, { slug }, options);

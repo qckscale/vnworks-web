@@ -5,14 +5,15 @@ import { Hero } from "@/components/home/Hero";
 import { Process } from "@/components/home/Process";
 import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
-import { arbeten, home, siteSettings } from "@/content/home";
+import { getFeaturedArbeten } from "@/content/arbeten";
+import { home, siteSettings } from "@/content/home";
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <main id="innehall">
       <Hero content={home.hero} phone={siteSettings.phone} />
       <Services content={home.services} />
-      <Work content={home.work} arbeten={arbeten.filter((arbete) => arbete.featured)} />
+      <Work content={home.work} arbeten={await getFeaturedArbeten()} />
       <Process content={home.process} />
       <Business content={home.business} email={siteSettings.email} />
       <Faq items={siteSettings.faq} />
