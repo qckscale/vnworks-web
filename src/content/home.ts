@@ -41,7 +41,7 @@ export type ServiceShape = "dusch" | "glasvagg" | "spegel" | "bastu";
 export const siteSettings: SiteSettings = {
   name: "VNWorks",
   phone: { display: "070-965 94 94", href: "tel:+46709659494" },
-  email: "info@vnworksab.com",
+  email: "info@vnworks.se",
   area: "Stockholm med omnejd",
   seo: {
     title: "Glasmästare i Stockholm | Duschväggar & glas efter mått",
