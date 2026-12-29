@@ -4,7 +4,11 @@ import { Header } from "@/components/layout/Header";
 import { getSettings, siteName } from "@/content/settings";
 import "./globals.scss";
 
-export const metadata: Metadata = { title: siteName };
+export const metadata: Metadata = {
+  title: siteName,
+  // Annars gör iPhone om organisationsnumret till en telefonlänk och postadressen till en kartlänk.
+  formatDetection: { telephone: false, address: false },
+};
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
