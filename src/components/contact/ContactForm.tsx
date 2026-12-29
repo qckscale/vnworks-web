@@ -66,14 +66,21 @@ export function ContactForm({ content, settings, mailto }: Props) {
   const mailLink = <a href={mailto}>{settings.email}</a>;
 
   if (status === "sent") {
+    const sentCheck =
+      values.phone && values.email
+        ? "Stämmer inte uppgifterna?"
+        : values.email
+          ? "Stämmer inte adressen?"
+          : "Stämmer inte numret?";
+
     return (
       <div id="offert" ref={rootRef} className={styles.root}>
         <div className={styles.sent} data-notice tabIndex={-1}>
           <h3>{content.sentTitle}</h3>
           <p>
             Vi svarar dig på{" "}
-            <strong>{[values.phone, values.email].filter(Boolean).join(" eller ")}</strong>. Blev
-            det fel? Ring {phoneLink}.
+            <strong>{[values.phone, values.email].filter(Boolean).join(" eller ")}</strong>.{" "}
+            {sentCheck} Ring {phoneLink}.
           </p>
           <p>
             Har du bilder eller en ritning? Mejla dem till {mailLink} och skriv ditt namn i mejlet.
