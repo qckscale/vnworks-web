@@ -1,0 +1,21 @@
+@use "tokens" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: $ink;
+  background: $paper;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

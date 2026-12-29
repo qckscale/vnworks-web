@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+dist/
+.sanity/
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+*.pem
+
+# Miljövariabler (mallen env.example ska vara med)
+.env
+.env.*
+
+# Originalfoton laddas upp i Sanity, inte i git
+pictures/original/
+
+.claude/settings.local.json
+.claude/worktrees/
