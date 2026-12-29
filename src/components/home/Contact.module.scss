@@ -18,7 +18,7 @@
   @include desktop {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(3rem, 8vw, 8rem);
-    align-items: end;
+    align-items: start;
   }
 
   h2 {
@@ -62,7 +62,9 @@
   font-size: $text-h3;
 }
 
-.aside {
+.checklist {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+
   h3 {
     font-size: $text-h3;
     font-weight: 600;
@@ -76,5 +78,18 @@
     padding-block: 0.875rem;
     color: $on-black-muted;
     border-top: 1px solid $line-black;
+  }
+
+  // Utfyllnaden gör länken lättare att träffa och påverkar inte raderna.
+  a {
+    padding-block: 0.7rem;
+    color: $on-black;
+    text-decoration-color: $brass;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: $brass-light;
+    }
   }
 }

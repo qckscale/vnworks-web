@@ -169,14 +169,15 @@ export const home = {
   },
   contact: {
     title: "Berätta vad du vill ha gjort",
-    lead: "Ring om du vill prata igenom det först, eller mejla för att begära offert.",
+    lead: "Fyll i formuläret för att begära offert, eller ring om du vill prata igenom det först.",
     checklistTitle: "Det här hjälper oss att räkna",
-    checklist: [
-      "Ett par bilder på platsen där glaset ska sitta",
-      "Ungefärlig bredd och höjd",
-      "Var i Stockholmsområdet jobbet ska göras",
-      "Ritning, om du har en",
-    ],
+    checklist: ["Ungefärlig bredd och höjd", "Var i Stockholmsområdet jobbet ska göras"],
+    /** Följs av e-postadressen. Bilder kan inte bifogas i formuläret. */
+    attachments: "Ett par bilder på platsen där glaset ska sitta, och ritning om du har en. Mejla dem till",
+    form: {
+      privacy: "Vi använder uppgifterna för att svara på din förfrågan.",
+      sentTitle: "Tack, din förfrågan är skickad",
+    },
   },
 };
 
