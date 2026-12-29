@@ -1,0 +1,30 @@
+@use "tokens" as *;
+
+.page {
+  @include container;
+  min-height: 60svh;
+  padding-block: $section;
+
+  h1 {
+    @include h2;
+  }
+
+  p {
+    max-width: 36em;
+    margin-top: 1rem;
+    font-size: $text-lg;
+    color: $muted;
+  }
+
+  a,
+  button {
+    @include button;
+    margin-top: 2rem;
+    color: $paper;
+    background: $ink;
+
+    &:hover {
+      background: $edge;
+    }
+  }
+}

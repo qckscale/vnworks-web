@@ -1,0 +1,87 @@
+@use "tokens" as *;
+
+.page {
+  @include container;
+  padding-block: clamp(2.5rem, 6vw, 5rem) $section;
+
+  h1 {
+    @include h2;
+  }
+}
+
+.lead {
+  max-width: 36em;
+  margin-top: 1rem;
+  font-size: $text-lg;
+  color: $muted;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2rem, 4vw, 3rem);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid $line;
+    border-radius: $radius;
+    font-size: $text-sm;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $edge;
+    }
+
+    &[aria-current] {
+      color: $paper;
+      background: $ink;
+      border-color: $ink;
+    }
+  }
+}
+
+// En tom glasruta sist i listan: platsen för nästa jobb.
+.pane {
+  grid-column: span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  background: $tint;
+  border: 2px solid $edge;
+
+  @include tablet {
+    grid-column: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  h2 {
+    font-size: $text-h3;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: $muted;
+  }
+
+  a {
+    @include button;
+    margin-top: 1.25rem;
+    color: $paper;
+    background: $ink;
+
+    &:hover {
+      background: $edge;
+    }
+  }
+}

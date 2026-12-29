@@ -1,8 +1,10 @@
-import Image from "next/image";
-import type { Arbete, HomeContent } from "@/content/home";
+import Link from "next/link";
+import { ArbeteGrid } from "@/components/arbeten/ArbeteGrid";
+import type { ArbeteSummary } from "@/content/arbeten";
+import type { HomeContent } from "@/content/home";
 import styles from "./Work.module.scss";
 
-type Props = { content: HomeContent["work"]; arbeten: Arbete[] };
+type Props = { content: HomeContent["work"]; arbeten: ArbeteSummary[] };
 
 export function Work({ content, arbeten }: Props) {
   return (
@@ -12,31 +14,10 @@ export function Work({ content, arbeten }: Props) {
           <h2>{content.title}</h2>
           <p>{content.lead}</p>
         </div>
-        {/* Korten länkas till /arbeten/[slug] när detaljsidorna finns (fas 2B). */}
-        <div className={styles.gridWrap}>
-          <ul className={styles.grid}>
-            {arbeten.map((arbete) => {
-              const [cover] = arbete.images;
-              const wide = cover.width > cover.height;
-              return (
-                <li key={arbete.slug} className={wide ? styles.wide : undefined}>
-                  <div className={styles.image}>
-                    <Image
-                      src={cover.src}
-                      alt={cover.alt}
-                      fill
-                      sizes={
-                        wide ? "(min-width: 1100px) 48vw, 100vw" : "(min-width: 1100px) 24vw, 50vw"
-                      }
-                    />
-                  </div>
-                  <h3>{arbete.title}</h3>
-                  <p>{arbete.excerpt}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <ArbeteGrid arbeten={arbeten} />
+        <Link href="/arbeten" className={styles.all}>
+          Se alla arbeten
+        </Link>
       </div>
     </section>
   );

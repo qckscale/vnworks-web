@@ -1,0 +1,203 @@
+@use "tokens" as *;
+
+.article {
+  @include container;
+  display: grid;
+  gap: 1.75rem;
+  padding-block: clamp(1rem, 3vw, 2.5rem) $section;
+
+  // Rubrik och text till vänster, bilderna till höger. Stående bilder får en smalare kolumn.
+  @include desktop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.wide {
+  @include desktop {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+}
+
+.header {
+  h1 {
+    @include h2;
+    margin-top: 0.5rem;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: $text-sm;
+  color: $muted;
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li + li::before {
+    content: "/";
+    margin-inline: 0.625rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    text-decoration-color: $line;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+
+    &:hover {
+      color: $ink;
+      text-decoration-color: $brass;
+    }
+  }
+}
+
+.lead {
+  max-width: 30em;
+  margin-top: 1.25rem;
+  font-size: $text-lg;
+  line-height: 1.45;
+}
+
+.area {
+  margin-top: 0.75rem;
+  color: $muted;
+}
+
+.images {
+  @include desktop {
+    grid-area: 1 / 2 / -1 / 3;
+  }
+}
+
+.text {
+  // Följer med när flera bilder ligger under varandra.
+  @include desktop {
+    position: sticky;
+    top: calc(#{$header-height} + 1.5rem);
+    align-self: start;
+  }
+}
+
+.body {
+  max-width: 36em;
+  color: $muted;
+
+  > * + * {
+    margin-top: 1rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+    font-size: $text-h3;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $ink;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.offer {
+  @include button;
+  color: $paper;
+  background: $ink;
+
+  &:hover {
+    background: $edge;
+  }
+}
+
+.phone {
+  @include button;
+  border-color: $muted;
+
+  &:hover {
+    border-color: $edge;
+  }
+}
+
+.similar {
+  background: $paper-deep;
+}
+
+.similarInner {
+  @include container;
+  padding-block: $section;
+
+  > h2 {
+    @include h2;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+.all {
+  @include button;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  color: $paper;
+  background: $ink;
+
+  &:hover {
+    background: $edge;
+  }
+}
+
+.contact {
+  color: $on-black;
+  background: $black;
+
+  :focus-visible {
+    outline-color: $brass;
+  }
+}
+
+.contactInner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  align-items: end;
+  justify-content: space-between;
+  padding-block: $section clamp(2rem, 4vw, 3.5rem);
+
+  h2 {
+    @include h2;
+  }
+
+  p {
+    margin-top: 1rem;
+    font-size: $text-lg;
+    color: $on-black-muted;
+  }
+
+  a {
+    @include button-primary;
+  }
+}

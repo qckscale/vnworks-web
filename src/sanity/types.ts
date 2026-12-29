@@ -8,11 +8,11 @@ export type ArbeteImage = {
   width: number;
   height: number;
   lqip: string | null;
-  hotspot?: { x: number; y: number; width: number; height: number };
-  crop?: { top: number; bottom: number; left: number; right: number };
+  hotspot: { x: number; y: number; width: number; height: number } | null;
+  crop: { top: number; bottom: number; left: number; right: number } | null;
 };
 
-export type Seo = { title?: string; description?: string };
+export type Seo = { title?: string | null; description?: string | null };
 
 export type ArbeteCard = {
   _id: string;
@@ -21,13 +21,14 @@ export type ArbeteCard = {
   category: Category;
   area: string | null;
   excerpt: string;
+  featured: boolean | null;
   cover: ArbeteImage;
 };
 
-export type Arbete = Omit<ArbeteCard, "cover"> & {
+export type Arbete = Omit<ArbeteCard, "cover" | "featured"> & {
   images: ArbeteImage[];
   body: PortableTextBlock[] | null;
-  publishedAt: string;
+  publishedAt: string | null;
   updatedAt: string;
   seo: Seo | null;
 };
