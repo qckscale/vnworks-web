@@ -17,6 +17,11 @@ html {
   }
 }
 
+// Så att bannern om kakor inte täcker det som har fokus eller länkas till.
+html:has([data-consent-banner]) {
+  scroll-padding-bottom: 16rem;
+}
+
 body {
   font-family: var(--font-familjen), system-ui, sans-serif;
   font-size: $text-base;

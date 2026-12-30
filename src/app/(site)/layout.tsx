@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { getSettings, siteName } from "@/content/settings";
+import { isAdsEnabled } from "@/lib/ads";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -18,6 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header settings={settings} />
+      {isAdsEnabled && <ConsentBanner />}
       {children}
       <Footer settings={settings} />
     </>

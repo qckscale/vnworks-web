@@ -40,6 +40,17 @@
   }
 }
 
+.settings {
+  @include button;
+  margin-top: 1.25rem;
+  background: transparent;
+  border-color: $ink;
+
+  &:hover {
+    background: $paper-deep;
+  }
+}
+
 .page .lead {
   margin-top: 1rem;
   font-size: $text-lg;

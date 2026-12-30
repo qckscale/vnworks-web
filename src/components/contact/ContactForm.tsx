@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { trackRequest } from "@/components/consent/googleTag";
 import type { HomeContent } from "@/content/home";
 import type { SiteSettings } from "@/content/settings";
 import { requestQuote } from "./actions";
@@ -52,6 +53,7 @@ export function ContactForm({ content, settings, mailto }: Props) {
 
   useEffect(() => {
     if (state.status === "idle") return;
+    if (state.status === "sent") trackRequest();
     const target = state.status === "invalid" ? "[aria-invalid=true]" : "[data-notice]";
     rootRef.current?.querySelector<HTMLElement>(target)?.focus();
   }, [state]);

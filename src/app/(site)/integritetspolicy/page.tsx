@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { ConsentSettings } from "@/components/consent/ConsentSettings";
 import { company } from "@/content/company";
 import { getSettings, siteName } from "@/content/settings";
+import { isAdsEnabled } from "@/lib/ads";
 import styles from "./page.module.scss";
 
 const title = `Integritetspolicy | ${siteName}`;
@@ -52,7 +54,44 @@ export default async function PrivacyPage() {
         visa sidan och skydda den mot missbruk. Grunden är vårt berättigade intresse av en säker och
         fungerande webbplats.
       </p>
-      <p>Vi använder inga kakor för statistik eller annonser.</p>
+
+      <h2 id="kakor">Kakor</h2>
+      {isAdsEnabled ? (
+        <>
+          <p>
+            Vi annonserar på Google och vill veta vilka annonser som leder till en förfrågan. Därför
+            frågar vi om vi får använda Googles annonskakor. Inget hämtas från Google Ads och inga
+            annonskakor sätts förrän du har sagt ja. Säger du nej fungerar sidan likadant.
+          </p>
+          <p>Säger du ja händer det här:</p>
+          <ul>
+            <li>
+              Google sparar kakor på vår sida som börjar med <code>_gcl_</code>. De visar om du kom
+              från en annons och finns kvar i 90 dagar.
+            </li>
+            <li>
+              Google kan också använda kakor på sina egna domäner, till exempel <code>IDE</code> på
+              doubleclick.net. Den finns kvar i högst 13 månader.
+            </li>
+            <li>
+              Google får veta vilken sida du besöker, din IP-adress, uppgifter om din webbläsare och
+              att en förfrågan har skickats. Vi skickar inte det du skriver i formuläret.
+            </li>
+          </ul>
+          <p>
+            Grunden är ditt samtycke. Du kan ändra dig när du vill, här eller längst ned på sidan. Vi
+            tar då bort kakorna på vår sida. Kakor på Googles egna domäner tar du bort i din
+            webbläsare. Läs mer om{" "}
+            <a href="https://business.safety.google/privacy/">hur Google använder uppgifterna</a>.
+          </p>
+          <ConsentSettings className={styles.settings} />
+          <p>
+            Ditt val sparas i din webbläsare i ett år, så att vi inte behöver fråga varje gång.
+          </p>
+        </>
+      ) : (
+        <p>Vi använder inga kakor för statistik eller annonser.</p>
+      )}
 
       <h2>Hur länge sparar vi uppgifterna?</h2>
       <ul>
@@ -72,7 +111,10 @@ export default async function PrivacyPage() {
       <ul>
         <li>Vercel, som driver webbplatsen</li>
         <li>Resend, som skickar formuläret till vår e-post</li>
-        <li>Google, som har hand om vår e-post</li>
+        <li>
+          Google, som har hand om vår e-post
+          {isAdsEnabled && " och, om du har sagt ja till kakor, mäter våra annonser"}
+        </li>
       </ul>
       <p>
         De är amerikanska företag, så uppgifter kan behandlas i USA. Överföringen skyddas av
@@ -91,7 +133,7 @@ export default async function PrivacyPage() {
         <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.
       </p>
 
-      <p className={styles.updated}>Uppdaterad den 29 december 2026.</p>
+      <p className={styles.updated}>Uppdaterad den 30 december 2026.</p>
     </main>
   );
 }
